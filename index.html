@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>거성해운항공(주) | 국제운송·통관·한중 복합운송 포워딩</title>
-<meta name="description" content="거성해운항공(주)는 2006년 설립된 국제물류주선업체입니다. 해상(FCL·LCL)·항공 운송, 수출입 통관 대행, 중국 광저우·이우·위해 직영지사 연계 운송까지 한 창구에서 관리합니다. AEO 주선업 부문 A등급 공인.">
+<meta name="description" content="거성해운항공(주)는 2006년 설립된 국제물류주선업체입니다. 해상(FCL·LCL)·항공 운송, 수출입 통관 대행, 중국 광저우·이우·위해 직영지사 연계 수입, 베트남·전세계 수출 포워딩까지 한 창구에서 관리합니다. AEO 주선업 부문 A등급 공인.">
 <meta name="keywords" content="포워딩, 국제물류, 중국 수입, FCL, LCL, 항공운송, 통관대행, 한중 복합운송, 인천 포워더, 거성해운항공">
 <meta name="theme-color" content="#0E2A47">
 <link rel="canonical" href="https://www.giantstar.kr/">
@@ -161,12 +161,27 @@
   .why h3{margin:0 0 8px;font-size:15.5px}
   .why p{margin:0;color:var(--muted);font-size:13.5px}
 
+
+  /* 회사 소개 · 연혁 */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .facts{margin:0;border-top:1px solid var(--line)}
+  .facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .facts dt{color:var(--muted)}
+  .facts dd{margin:0;font-weight:500}
+  .timeline{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 22px}
+  .timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--signal)}
+  .timeline li:last-child::before{background:var(--signal)}
+  .timeline b{display:block;font-family:ui-monospace,monospace;color:var(--navy);font-size:14px}
+  .timeline span{font-size:15px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
   /* 네트워크 */
   .network{background:var(--navy-deep);color:#fff}
   .network .lead{color:rgba(255,255,255,.7)}
   .net-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
   .net-head .lead{margin:0}
-  .net-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .net-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .office{border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;background:rgba(255,255,255,.03)}
   .office.hq{border-color:rgba(242,160,97,.5)}
   .office h3{margin:0 0 4px;font-size:16px}
@@ -218,7 +233,7 @@
   @media (max-width:900px){
     .menu,.nav-right .tel,.nav-right .btn-kakao{display:none}
     .burger{display:block}
-    .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+    .hero-grid,.why-grid,.contact-grid,.about-grid{grid-template-columns:1fr;gap:36px}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
     .svc-grid{grid-template-columns:1fr}
     .svc{border-right:0 !important;border-bottom:1px solid var(--line) !important}
@@ -255,14 +270,15 @@
       <a href="#services">서비스</a>
       <a href="#process">진행 절차</a>
       <a href="#strengths">강점</a>
+      <a href="#about">회사소개</a>
       <a href="#network">네트워크</a>
       <a href="#faq">FAQ</a>
       <a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">블로그 ↗</a>
     </nav>
     <div class="nav-right">
-      <a class="tel" href="tel:0328833591">
+      <a class="tel" href="tel:15445421">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-        032-883-3591
+        견적·상담 1544-5421
       </a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_MVJxfn/chat" target="_blank" rel="noopener">카카오톡</a>
       <a class="btn btn-navy" href="#contact">견적 문의</a>
@@ -275,6 +291,7 @@
     <a href="#services">서비스</a>
     <a href="#process">진행 절차</a>
     <a href="#strengths">강점</a>
+    <a href="#about">회사소개</a>
     <a href="#network">네트워크</a>
     <a href="#faq">FAQ</a>
     <a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">네이버 블로그 ↗</a>
@@ -290,14 +307,14 @@
     <div>
       <p class="eyebrow">GIANT STAR SEA &amp; AIR · SINCE 2006</p>
       <h1>수출입 물류의 복잡한 과정을<br><em>거성해운항공</em>이 끝까지<br>책임집니다</h1>
-      <p class="sub">해상·항공 국제운송부터 수출입 통관, 중국 현지 지사 연계 운송, 내륙 배송까지. 거성해운항공(주)는 화주와 물류담당자의 국제운송 업무를 간소화하는 종합물류회사입니다.</p>
+      <p class="sub">중국 수입부터 베트남·전세계 수출까지. 해상·항공 국제운송, 수출입 통관, 중국 현지 지사 연계 운송, 내륙 배송을 한 창구에서 관리합니다. 거성해운항공(주)는 화주와 물류담당자의 국제운송 업무를 간소화하는 종합물류회사입니다.</p>
       <div class="ctas">
         <a class="btn btn-signal" href="#contact">무료 운임 견적 받기 →</a>
         <a class="btn btn-ghost" href="#services">서비스 살펴보기</a>
       </div>
       <div class="badges">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>AEO 주선업 부문 A등급 공인</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>032-883-3591</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>견적·상담 1544-5421</span>
       </div>
     </div>
     <div class="routes" aria-label="주요 상담 구간">
@@ -307,7 +324,8 @@
       <div class="route"><div><strong>위해 → 인천</strong><small>해상 운송</small></div><a href="#contact">상담</a></div>
       <div class="route"><div><strong>중국 주요 도시 → 한국</strong><small>픽업·수출통관</small></div><a href="#contact">상담</a></div>
       <div class="route"><div><strong>인천공항 ↔ 중국</strong><small>항공 운송</small></div><a href="#contact">상담</a></div>
-      <div class="route"><div><strong>한국 → 해외</strong><small>수출 포워딩</small></div><a href="#contact">상담</a></div>
+      <div class="route"><div><strong>한국 → 베트남</strong><small>수출 FCL / LCL</small></div><a href="#contact">상담</a></div>
+      <div class="route"><div><strong>한국 → 전세계</strong><small>수출 포워딩</small></div><a href="#contact">상담</a></div>
       <p class="note">* 실제 소요일과 운임은 선사·항공사 스케줄, 통관 상황, 화물 조건에 따라 달라집니다. 구간별 상세 스케줄은 문의 시 안내드립니다.</p>
     </div>
   </div>
@@ -319,7 +337,7 @@
     <div class="stat"><b>2006</b><span>회사 설립</span><small>국제물류주선업 운영</small></div>
     <div class="stat"><b>AEO</b><span>관세청 공인</span><small>주선업 부문 A등급</small></div>
     <div class="stat"><b>3곳</b><span>중국 직영지사</span><small>광저우·이우·위해</small></div>
-    <div class="stat"><b>One-stop</b><span>국제운송·통관 연계</span><small>해상·항공·내륙 운송</small></div>
+    <div class="stat"><b>수입·수출</b><span>양방향 포워딩</span><small>중국 수입 · 베트남·전세계 수출</small></div>
   </div>
 </div>
 
@@ -342,7 +360,7 @@
   <div class="shell">
     <p class="eyebrow">Services</p>
     <h2 class="title">수출입 전 과정을 하나의 창구에서</h2>
-    <p class="lead">중국 출고, 국제운송, 통관, 창고, 배차를 각각 관리하지 마세요. 거성해운항공이 한 창구에서 연결해 드립니다.</p>
+    <p class="lead">중국 출고, 해외 수출, 국제운송, 통관, 창고, 배차를 각각 관리하지 마세요. 거성해운항공이 수입과 수출 모두 한 창구에서 연결해 드립니다.</p>
     <div class="svc-grid">
       <div class="svc">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
@@ -361,6 +379,24 @@
         <h3>항공 특송 · 긴급 운송</h3>
         <p>샘플, 고가 부품, 시즌 상품처럼 납기가 중요한 화물은 항공 운송으로 빠르게 처리합니다. 해상 운송과 비교해 비용과 리드타임을 함께 검토합니다.</p>
         <ul><li>긴급 화물 운송 상담</li><li>해상·항공 비용 비교</li><li>Door-to-Door 특송 연계</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <h3>전세계 수출 포워딩</h3>
+        <p>한국에서 해외로 나가는 화물을 FCL·LCL·항공으로 수배합니다. 수출 통관, 내륙 픽업, 선적 서류까지 한 번에 진행해 수출 담당자의 업무를 줄여 드립니다.</p>
+        <ul><li>전세계 FCL·LCL 수출</li><li>수출 통관·선적 서류 대행</li><li>공장 픽업·CFS 반입 연계</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>
+        <h3>베트남 수출</h3>
+        <p>한국-베트남 구간 수출 화물을 정기적으로 진행하고 있습니다. 원자재·부자재·완제품 등 화물 조건에 맞춰 선적 스케줄과 운임을 안내합니다.</p>
+        <ul><li>한국 → 베트남 FCL·LCL</li><li>선적 스케줄·운임 안내</li><li>현지 도착 후 일정 공유</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <h3>중국 수출대행 · FTA 원산지증명</h3>
+        <p>공장에 수출 등록(수출권)이 없어도 당사 진출구(수출입) 명의로 중국 수출을 대행합니다. 한-중 FTA 원산지증명서도 발급해 한국 수입 시 협정관세 적용을 지원합니다.</p>
+        <ul><li>당사 명의 수출 신고·대금 지급 대행</li><li>공장 계약서·发票 별도 불필요</li><li>한-중 FTA 원산지증명서 발급</li></ul>
       </div>
       <div class="svc">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
@@ -434,8 +470,35 @@
       <div class="why"><h3>AEO 공인 기반의 신뢰</h3><p>관세청 수출입안전관리 우수업체(AEO) 주선업 부문 공인 이력을 바탕으로 법규 준수와 안정적인 국제운송 프로세스를 중시합니다.</p></div>
       <div class="why"><h3>전담 담당자 1:1 배정</h3><p>첫 문의부터 선적, 통관, 정산까지 같은 흐름으로 관리합니다. 화주는 매번 다른 담당자에게 히스토리를 다시 설명할 필요가 없습니다.</p></div>
       <div class="why"><h3>통관·운송 리스크 사전 점검</h3><p>서류 불일치, 수입요건, 검사 지정 등 지연 요인을 선적 전부터 확인합니다. 문제가 생기면 가능한 대안을 빠르게 안내합니다.</p></div>
-      <div class="why"><h3>한중 무역 특화 네트워크</h3><p>광저우, 이우, 위해 직영지사를 통해 중국 현지 픽업, 수출통관, 한국 반입까지 원스톱으로 조율합니다.</p></div>
+      <div class="why"><h3>중국 직영지사 + 수출 네트워크</h3><p>광저우, 이우, 위해 직영지사로 중국 현지 픽업부터 한국 반입까지 조율하고, 베트남·전세계 수출까지 같은 창구에서 진행합니다.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ===================== 회사 소개 · 연혁 ===================== -->
+<section id="about">
+  <div class="shell about-grid">
+    <div>
+      <p class="eyebrow">About Us</p>
+      <h2 class="title">2006년부터 이어온<br>국제물류 주선 전문기업</h2>
+      <p class="lead" style="margin-bottom:24px">거성해운항공(주)는 인천 송도 본사와 중국 3개 직영지사를 기반으로 수입·수출 화물의 국제운송과 통관을 함께 관리합니다.</p>
+      <dl class="facts">
+        <div><dt>회사명</dt><dd>거성해운항공(주) · GIANT STAR SEA &amp; AIR CO., LTD.</dd></div>
+        <div><dt>대표이사</dt><dd>이영애</dd></div>
+        <div><dt>설립</dt><dd>2006년 10월</dd></div>
+        <div><dt>주요 사업</dt><dd>복합운송주선업(국제물류주선), 통관 대리, 무역업</dd></div>
+        <div><dt>인원</dt><dd>본사 12명 · 중국 지사 9명</dd></div>
+        <div><dt>인증</dt><dd>관세청 AEO 화물운송주선업 A등급 (2023.08.01 ~ 2028.07.31)</dd></div>
+      </dl>
+    </div>
+    <ol class="timeline">
+      <li><b>2006.10</b><span>거성해운항공(주) 설립</span></li>
+      <li><b>2006.11</b><span>복합운송주선업 등록</span></li>
+      <li><b>2013.11</b><span>중국 광저우 사무소 개설</span></li>
+      <li><b>2016.03</b><span>중국 이우 사무소 개설</span></li>
+      <li><b>2020.03</b><span>중국 위해 사무소 개설</span></li>
+      <li><b>2023.08</b><span>관세청 AEO 화물운송주선업 A등급 공인</span></li>
+    </ol>
   </div>
 </section>
 
@@ -445,8 +508,8 @@
     <div class="net-head">
       <div>
         <p class="eyebrow">Network</p>
-        <h2 class="title">인천 본사와 중국 직영지사 네트워크</h2>
-        <p class="lead">인천 본사에서 국제운송과 통관 업무를 관리하고, 중국 광저우·이우·위해 직영지사를 통해 현지 픽업부터 한국 반입까지 연결합니다.</p>
+        <h2 class="title">인천 본사 · 중국 직영지사 · 수출 네트워크</h2>
+        <p class="lead">인천 본사에서 국제운송·통관과 수출 업무를 관리하고, 중국 광저우·이우·위해 직영지사를 통해 현지 픽업부터 한국 반입까지 연결합니다.</p>
       </div>
       <a class="btn btn-signal" href="#contact">우리 구간 상담받기 →</a>
     </div>
@@ -455,6 +518,7 @@
       <div class="office"><h3>광저우 직영지사</h3><p class="role">중국 남부 픽업 · 수출통관</p><p>광저우 및 주변 제조권역 대응</p></div>
       <div class="office"><h3>이우 직영지사</h3><p class="role">소형·유통화물 집하</p><p>이우 시장·이커머스 화물 대응</p></div>
       <div class="office"><h3>위해 직영지사</h3><p class="role">한중 해상운송 연계</p><p>위해·인천 구간 물류 상담</p></div>
+      <div class="office"><h3>수출 데스크</h3><p class="role">베트남 · 전세계 수출</p><p>인천 본사에서 FCL·LCL·항공 수출 진행</p></div>
     </div>
   </div>
 </section>
@@ -467,11 +531,14 @@
     <p class="lead">여기에 없는 내용은 문의 폼이나 전화로 알려주세요. 실무 담당자가 직접 답변드립니다.</p>
     <div class="faq-list">
       <details><summary>견적을 받으려면 어떤 정보가 필요한가요?</summary><p>품목(HS코드가 있으면 더 좋습니다), 출발지와 도착지, 중량 및 부피(CBM), 희망 선적일, 인코텀즈 조건 다섯 가지면 충분합니다. 정확한 정보가 없어도 대략적인 조건만 알려주시면 예상 범위로 먼저 안내드립니다.</p></details>
+      <details><summary>중국 공장에 수출 등록(수출권)이 없어도 수입할 수 있나요?</summary><p>가능합니다. 당사 진출구(수출입) 명의로 중국 수출 신고를 대행하고, 고객님이 당사 명의로 송금하시면 당사가 공장에 대금을 지급합니다. 공장 측 계약서나 发票는 별도로 필요하지 않으며, 별도 송금수수료 없이 현지 은행수수료만 청구됩니다.</p></details>
+      <details><summary>한-중 FTA 원산지증명서도 발급되나요?</summary><p>네. 당사 명의 수출 건도 한-중 FTA 원산지증명서를 발급해 드리며, 한국 수입 통관 시 협정관세 적용에 사용할 수 있습니다.</p></details>
+      <details><summary>베트남이나 다른 나라로 수출도 가능한가요?</summary><p>가능합니다. 베트남 수출을 비롯해 전세계 FCL·LCL·항공 수출을 진행합니다. 품목, 출고지, 도착 국가·항구, 물량, 희망 선적일을 알려주시면 운임과 스케줄을 안내드립니다.</p></details>
       <details><summary>처음 수입을 진행하는데 무엇부터 준비해야 하나요?</summary><p>사업자등록증과 통관고유부호만 있으면 시작할 수 있습니다. 이후 수입요건 대상 품목인지, 관세율과 부가세는 얼마인지, 인증이 필요한지 담당자가 함께 확인해 드립니다. 첫 건은 서류 작성 방법까지 안내합니다.</p></details>
       <details><summary>LCL 소량 화물도 진행 가능한가요?</summary><p>가능합니다. 1CBM 미만 소량 화물도 정기 콘솔 스케줄로 처리합니다. 다만 부피가 매우 작은 경우 항공 특송이 총비용 기준으로 유리할 수 있어, 두 가지 방식을 비교한 견적을 함께 드립니다.</p></details>
       <details><summary>중국 출고 소형 화물도 상담 가능한가요?</summary><p>가능합니다. 중국 출고 화물은 판매처, 중국 출고지, 상품 수량, 포장 상태, 국내 입고 희망지를 기준으로 집하·운송·통관 방식을 정리합니다. 광저우·이우·위해 네트워크를 활용해 소량 테스트 물량부터 반복 수입 물량까지 상담합니다.</p></details>
       <details><summary>전자상거래 셀러는 어떤 정보를 준비하면 좋나요?</summary><p>상품 링크 또는 품목명, 예상 수량, 박스 수와 중량, 출고 지역, 국내 입고지, 판매 플랫폼 일정을 알려주시면 됩니다. 반복 판매 상품은 보관·출고·반품 처리까지 함께 검토해 물류 흐름을 단순화할 수 있습니다.</p></details>
-      <details><summary>통관만 따로 의뢰할 수 있나요?</summary><p>네. 이미 다른 포워더로 운송이 진행 중인 건도 통관 대행만 별도로 진행할 수 있습니다. 제휴 관세법인과 함께 HS코드 분류와 FTA 협정관세 적용 여부를 검토합니다.</p></details>
+      <details><summary>통관만 따로 의뢰할 수 있나요?</summary><p>네. 이미 다른 포워더로 운송이 진행 중인 건도 통관 대행만 별도로 진행할 수 있습니다. 제휴 관세법인과 함께 HS코드 분류와 FTA 협정관세 적용 여부를 검토합니다. 수입 통관 수수료는 기본 33,000원(VAT 포함)이며, 기본 금액을 넘는 건은 요율에 따라 안내드립니다.</p></details>
       <details><summary>운송 중 화물이 파손되면 어떻게 되나요?</summary><p>선적 전 적하보험 가입을 권장드리며, 화물 특성에 맞는 담보 조건을 함께 설계합니다. 사고 발생 시 현장 사진, 검정 보고서, 클레임 서류 준비를 저희가 대행합니다.</p></details>
       <details><summary>결제 조건은 어떻게 되나요?</summary><p>신규 거래는 선적 완료 후 정산이 기본입니다. 세부 결제 조건은 화물 조건과 진행 방식에 따라 견적서에 명시해 드립니다.</p></details>
     </div>
@@ -485,9 +552,9 @@
       <p class="eyebrow">Contact</p>
       <h2 class="title">운임 견적 · 물류 상담 문의</h2>
       <p class="lead" style="margin-bottom:24px">아래 항목을 남겨주시면 담당 포워더가 배정되어 영업일 기준 24시간 이내에 견적과 스케줄을 회신드립니다.</p>
-      <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b><a href="tel:0328833591">032-883-3591</a></b><small>대표번호 · 팩스 032-883-3589/90</small></div></div>
+      <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b><a href="tel:15445421">견적·상담 1544-5421</a></b><small>대표번호 <a href="tel:0328833591">032-883-3591</a> · 팩스 032-883-3589/90</small></div></div>
       <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><div><b><a href="mailto:mail@giantstar.kr">mail@giantstar.kr</a></b><small>견적 요청 · 서류 접수</small></div></div>
-      <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>인천광역시 연수구 인천타워대로 323, A동 11층 1111호 (송도동, 송도센트로드)</b><small>중국 광저우 · 이우 · 위해 직영지사 및 인천항 CY·창고·관세사·운송사 협업망</small></div></div>
+      <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>인천광역시 연수구 인천타워대로 323, A동 11층 1111호 (송도동, 송도센트로드)</b><small><a href="https://map.naver.com/p/entry/place/38507048" target="_blank" rel="noopener" style="color:var(--signal);font-weight:600">네이버 지도에서 보기 ↗</a></small></div></div>
       <div class="info-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><b>평일 09:00 – 18:00 (긴급 선적 건 별도 상담)</b><small>주말·공휴일 문의는 다음 영업일 회신</small></div></div>
       <p style="margin-top:20px"><a class="btn btn-kakao" href="https://pf.kakao.com/_MVJxfn/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의하기</a></p>
     </div>
@@ -519,6 +586,7 @@
       <label>문의 내용 <span class="req">*</span><textarea name="message" required></textarea></label>
       <p class="hint">품목·중량·부피(CBM)·희망 선적일·인코텀즈를 함께 알려주시면 더 정확한 견적이 가능합니다.</p>
       <p class="privacy">입력하신 정보는 견적 회신 목적에만 사용되며, 상담 종료 후 안전하게 관리됩니다.</p>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;padding:14px">견적 문의 보내기</button>
       <p class="form-msg" id="formMsg" role="status"></p>
     </form>
@@ -533,12 +601,13 @@
     <div>
       <h4>거성해운항공(주) · GIANT STAR SEA &amp; AIR CO., LTD.</h4>
       <p style="margin:0 0 12px">2006년 설립 이후 수출입 화주와 함께해 온 국제물류 주선 기업입니다. 해상·항공 운송, 통관, 중국 현지 지사 연계 운송을 하나의 창구에서 관리합니다.</p>
-      <p style="margin:0;font-family:ui-monospace,monospace;font-size:12px">사업자등록번호 131-81-99131<br>관세청 정식 등록 국제물류주선업체<br>AEO 주선업 부문 A등급 공인</p>
+      <p style="margin:0;font-family:ui-monospace,monospace;font-size:12px">대표이사 이영애<br>사업자등록번호 131-81-99131<br>관세청 정식 등록 국제물류주선업체<br>AEO 주선업 부문 A등급 공인</p>
     </div>
     <div>
       <h4>연락처</h4>
       <ul>
-        <li><a href="tel:0328833591">032-883-3591</a></li>
+        <li>견적·상담 <a href="tel:15445421">1544-5421</a></li>
+        <li>대표 <a href="tel:0328833591">032-883-3591</a></li>
         <li><a href="mailto:mail@giantstar.kr">mail@giantstar.kr</a></li>
         <li>인천광역시 연수구 인천타워대로 323, A동 11층 1111호 (송도동, 송도센트로드)</li>
         <li>평일 09:00 – 18:00 (긴급 선적 건 별도 상담)</li>
@@ -550,6 +619,7 @@
         <li><a href="#services">서비스</a></li>
         <li><a href="#process">진행 절차</a></li>
         <li><a href="#strengths">강점</a></li>
+        <li><a href="#about">회사소개</a></li>
         <li><a href="#network">네트워크</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">네이버 블로그</a></li>
@@ -565,7 +635,7 @@
 
 <!-- 모바일 하단 고정 버튼 -->
 <nav class="mobile-cta" aria-label="빠른 문의">
-  <a href="tel:0328833591">전화</a>
+  <a href="tel:15445421">전화 상담</a>
   <a class="k" href="https://pf.kakao.com/_MVJxfn/chat" target="_blank" rel="noopener">카카오톡</a>
   <a class="q" href="#contact">견적 문의</a>
 </nav>
@@ -594,13 +664,14 @@
       msg.textContent = '필수 항목을 입력해 주세요: ' + missing.map(el => labels[el.name]).join(', ');
       msg.className = 'form-msg err'; missing[0].focus(); return;
     }
+    if (form.botcheck.checked) return; // 스팸 자동 프로그램 차단
     const data = Object.fromEntries(new FormData(form));
     const subject = `[홈페이지 견적문의] ${data.company} / ${data.mode} / ${data.origin} → ${data.destination}`;
     const body = Object.keys(labels).map(k => `${labels[k]}: ${data[k] || ''}`).join('\n');
 
     if (!WEB3FORMS_KEY) {
       location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      msg.textContent = '메일 프로그램이 열리면 그대로 보내기를 눌러 주세요. 열리지 않으면 ' + TO_EMAIL + ' 로 보내주시거나 032-883-3591로 연락 주세요.';
+      msg.textContent = '메일 프로그램이 열리면 그대로 보내기를 눌러 주세요. 열리지 않으면 ' + TO_EMAIL + ' 로 보내주시거나 견적·상담 1544-5421로 연락 주세요.';
       msg.className = 'form-msg ok'; return;
     }
 
@@ -610,7 +681,7 @@
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {'Content-Type':'application/json', Accept:'application/json'},
-        body: JSON.stringify({access_key: WEB3FORMS_KEY, subject, from_name: '거성해운항공 홈페이지', replyto: data.email, ...Object.fromEntries(Object.keys(labels).map(k => [labels[k], data[k]]))})
+        body: JSON.stringify({access_key: WEB3FORMS_KEY, botcheck: false, subject, from_name: '거성해운항공 홈페이지', replyto: data.email, ...Object.fromEntries(Object.keys(labels).map(k => [labels[k], data[k]]))})
       });
       const out = await res.json();
       if (!out.success) throw new Error(out.message);
@@ -618,7 +689,7 @@
       msg.textContent = '문의가 정상 접수되었습니다. 영업일 기준 24시간 이내에 회신드리겠습니다.';
       msg.className = 'form-msg ok';
     } catch (err) {
-      msg.textContent = '전송에 실패했습니다. 032-883-3591 또는 ' + TO_EMAIL + ' 로 연락 주세요.';
+      msg.textContent = '전송에 실패했습니다. 견적·상담 1544-5421 또는 ' + TO_EMAIL + ' 로 연락 주세요.';
       msg.className = 'form-msg err';
     } finally {
       btn.disabled = false; btn.textContent = '견적 문의 보내기';
