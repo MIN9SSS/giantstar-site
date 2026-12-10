@@ -135,10 +135,10 @@ T = [
 ('화물 특성별 보험 상담','Insurance by cargo type','按货物特性咨询保险'),
 ('파손·분실 클레임 안내','Damage/loss claim guidance','破损·丢失索赔指导'),
 ('검정·증빙 서류 준비 지원','Survey & evidence support','检验·证明文件准备'),
-('문의부터 정산까지, 5단계로 진행됩니다','From inquiry to settlement in 5 steps','从询价到结算，5个步骤'),
+('문의부터 정산까지, 5단계로 진행됩니다','From inquiry to settlement in 5 steps','从询价到结算，全程5步'),
 ('각 단계마다 누가, 언제, 무엇을 하는지 명확히 공유합니다. 진행 상황을 확인하려고 전화를 돌릴 필요가 없습니다.',
  'At every step we tell you who is doing what and when, so you never have to chase for status updates.',
- '每个环节由谁、何时、做什么都清楚共享，无需打电话追问进度。'),
+ '每个环节的责任人、节点与时间线透明同步，无需电话追问进度。'),
 ('견적 문의 접수','Inquiry received','提交询价'),
 ('품목, 구간, 물량, 희망 선적일을 알려주시면 담당 포워더가 배정됩니다.','Tell us the product, lane, volume and target shipping date, and a dedicated forwarder is assigned.','告知品名、航线、货量和预计出运日期，即为您指派专属货代。'),
 ('소요 시간 · 즉시','Time · Immediate','时效 · 即时'),
@@ -156,7 +156,7 @@ T = [
 ('입고 후 3영업일','Within 3 business days','入库后3个工作日'),
 ('국제운송은 운임만으로 끝나지 않습니다. 선적 전 서류, 현지 픽업, 통관, 국내 반입까지 끊기지 않는 관리가 중요합니다.',
  'International shipping is about more than the freight rate. What matters is seamless control of documents, pickup, customs and final delivery.',
- '国际运输不只是运费。出运前单证、当地提货、清关到国内交付，全程不断档的管理才是关键。'),
+ '国际运输，绝非“报完运费就结束”。从单证准备、当地提货、清关到最终派送，全程无缝衔接的管理才是核心。'),
 ('설립','Founded','成立'),
 ('2006년','2006','2006年'),
 ('공인','Certified','认证'),
@@ -385,7 +385,7 @@ def build(lang):
     sub = {'en':'From imports out of China to exports to Vietnam and worldwide. We manage ocean and air freight, import/export customs, China branch operations and inland delivery through one point of contact, making international shipping simple for shippers and logistics managers.',
            'zh':'从中国进口到越南及全球出口。海运·空运国际运输、进出口清关、中国分公司衔接运输及内陆配送，一个窗口统一管理，让货主和物流负责人的国际运输更简单。'}[lang]
     rep('<p class="sub">중국 수입부터 베트남·전세계 수출까지. 해상·항공 국제운송, 수출입 통관, 중국 현지 지사 연계 운송, 내륙 배송을 한 창구에서 관리합니다. 거성해운항공(주)는 화주와 물류담당자의 국제운송 업무를 간소화하는 종합물류회사입니다.</p>', f'<p class="sub">{sub}</p>')
-    why = {'en':'Why shippers come back:<br>predictability','zh':'客户再次选择我们的理由：<br>一切可预期'}[lang]
+    why = {'en':'Why shippers come back:<br>predictability','zh':'客户复选的理由：<br>全程可预期'}[lang]
     rep('<h2 class="title">화주가 다시 찾는 이유는<br>결국 ‘예측 가능함’입니다</h2>', f'<h2 class="title">{why}</h2>')
     ab = {'en':'International freight forwarding<br>since 2006','zh':'自2006年起<br>专注国际货运代理'}[lang]
     rep('<h2 class="title">2006년부터 이어온<br>국제물류 주선 전문기업</h2>', f'<h2 class="title">{ab}</h2>')
