@@ -33,6 +33,14 @@
   .card p{margin:0 0 6px;font-size:15px}
   .card ul{margin:6px 0 0;padding-left:20px;font-size:15px}
   .notice{background:var(--tint)}
+  .track{display:flex;align-items:center;gap:16px;text-decoration:none;transition:border-color .15s}
+  .track:hover{border-color:var(--navy)}
+  .track .ico{flex:none;width:46px;height:46px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+  .track .txt{display:flex;flex-direction:column;font-size:14.5px;color:var(--muted)}
+  .track .txt b{font-size:16px;color:var(--ink)}
+  .track small{font-size:11.5px;font-weight:600;color:var(--navy);background:#E8EEF6;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .track .go{margin-left:auto;flex:none;font-weight:700;font-size:14px;color:var(--signal)}
+  @media (max-width:600px){.track{flex-wrap:wrap}.track .go{margin-left:62px}}
   .warn{border-color:#F3C9A6;background:#FFF7F0}
   .ex{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 4px;font-size:14.5px}
   .ex .o{color:#127a3a;font-weight:700}
@@ -94,6 +102,12 @@
     <p>전산 시스템 변경으로 통관서류는 출력 사이트에 올려 드리고 있습니다.</p>
     <p>통관 후 서류는 <b>면허 후 평균 3일 이내</b>에 사이트에 올라갑니다.</p>
   </div>
+
+  <a class="card track" href="https://unipass.customs.go.kr/csp/index.do?tgMenuId=MYC_MNU_00000450" target="_blank" rel="noopener">
+    <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/><circle cx="18" cy="5" r="3" stroke="#F2A061"/><path d="m20.2 7.2 1.8 1.8" stroke="#F2A061"/></svg></span>
+    <span class="txt"><b>수입화물 진행정보 조회 <small>관세청 UNI-PASS</small></b><span>통관 전 화물 위치가 궁금하시면 B/L 번호와 연도로 바로 확인하세요.</span></span>
+    <span class="go">조회하러 가기 ↗</span>
+  </a>
 
   <div class="card warn">
     <h2>로그인 방법</h2>

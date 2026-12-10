@@ -205,6 +205,19 @@
   .guide-link b{display:block;font-size:14px}
   .guide-link span{font-size:13.5px;color:var(--signal);font-weight:600}
 
+
+  /* 수입화물 진행정보 배너 */
+  .blog .up{display:grid;place-items:center;background:var(--navy)}
+  .blog a.up-card:hover{border-color:var(--navy)}
+  .blog .tag{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--navy);background:#E8EEF6;border-radius:999px;padding:2px 8px;vertical-align:2px}
+  .blog .up-go{color:var(--signal)}
+  .blog .go2{display:inline-block;margin-top:8px;font-size:13px;font-weight:700}
+  .blog .blog-go{color:#03a04a}
+  .blog .stack{display:grid;gap:12px}
+  .blog .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .blog .pair a.card{align-items:flex-start;padding:20px 22px}
+  @media (max-width:760px){.blog .pair{grid-template-columns:1fr}}
+
   /* 네트워크 */
   .network{background:var(--navy-deep);color:#fff}
   .network .lead{color:rgba(255,255,255,.7)}
@@ -416,14 +429,22 @@
 
 <!-- ===================== 블로그 배너 ===================== -->
 <div class="blog">
-  <div class="shell">
+  <div class="shell pair">
+    <a class="card up-card" href="https://unipass.customs.go.kr/csp/index.do?tgMenuId=MYC_MNU_00000450" target="_blank" rel="noopener">
+      <span class="n up" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/><circle cx="18" cy="5" r="3" stroke="#F2A061"/><path d="m20.2 7.2 1.8 1.8" stroke="#F2A061"/></svg></span>
+      <div>
+        <h3>수입화물 진행정보 조회 <small class="tag">관세청 UNI-PASS</small></h3>
+        <p>B/L 번호와 연도만 넣으면 입항·통관 진행 상황을 바로 확인할 수 있습니다.</p>
+        <span class="go2 up-go">조회하러 가기 ↗</span>
+      </div>
+    </a>
     <a class="card" href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">
       <img class="n" src="assets/naver-blog.png" alt="네이버 블로그" width="48" height="48">
       <div>
-        <h3>거성해운항공 네이버 블로그에서 실무 자료를 확인하세요</h3>
-        <p>LCL·FCL 해상운송, 전자상거래 셀러 물류, 통관·원산지 이슈 등 실제 수출입 업무에 필요한 정보를 블로그에서 더 자세히 안내합니다.</p>
+        <h3>거성해운항공 네이버 블로그</h3>
+        <p>LCL·FCL 해상운송, 셀러 물류, 통관·원산지 이슈 등 수출입 실무 정보를 안내합니다.</p>
+        <span class="go2 blog-go">블로그 바로가기 ↗</span>
       </div>
-      <span class="go">블로그 바로가기 ↗</span>
     </a>
   </div>
 </div>
