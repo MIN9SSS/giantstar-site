@@ -474,5 +474,11 @@ if __name__ == '__main__':
         out = out.replace('    .mobile-cta a.k{background:var(--kakao)}','    .mobile-cta a.k{background:var(--tint)}')
         if lang=='zh':
             out = out.replace('  /* 언어 전환 */','  body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;word-break:normal;line-break:strict}\n  /* 언어 전환 */',1)
+        if lang=='en':
+            # 영어 페이지: 회사명은 풀네임 GIANT STAR SEA & AIR 로 통일
+            h, b = out.split('<body>',1)
+            bh, sc = b.split('<script>',1)
+            bh = re.sub(r'GIANT STAR(?! SEA)', 'GIANT STAR SEA &amp; AIR', bh)
+            out = h + '<body>' + bh + '<script>' + sc
         open(os.path.join(SRC, lang, 'index.html'),'w',encoding='utf-8').write(out)
         print(lang, 'LEFT:', left, 'JS:', jsl)
