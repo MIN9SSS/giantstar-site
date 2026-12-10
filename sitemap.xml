@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.giantstar.kr/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.giantstar.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.giantstar.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.giantstar.kr/zh/"/>
+  </url>
+  <url>
+    <loc>https://www.giantstar.kr/en/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.giantstar.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.giantstar.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.giantstar.kr/zh/"/>
+  </url>
+  <url>
+    <loc>https://www.giantstar.kr/zh/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.giantstar.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.giantstar.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.giantstar.kr/zh/"/>
+  </url>
+</urlset>
