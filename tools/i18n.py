@@ -290,6 +290,7 @@ T = [
 ('사업자등록번호 131-81-99131','Business Reg. No. 131-81-99131','营业执照号 131-81-99131'),
 ('관세청 정식 등록 국제물류주선업체','Registered international freight forwarder (Korea Customs)','韩国海关正式注册国际货运代理'),
 ('바로가기','Quick links','快速链接'),
+('개인정보처리방침','Privacy Policy (Korean)','隐私政策（韩文）'),
 ('견적·문의','Contact','询价·联系'),
 ('담당자 메일','Email us','邮件咨询'),
 ]
@@ -339,6 +340,8 @@ def build(lang):
     rep('<link rel="canonical" href="https://www.giantstar.kr/">', f'<link rel="canonical" href="https://www.giantstar.kr/{lang}/">')
     rep('<meta property="og:url" content="https://www.giantstar.kr/">', f'<meta property="og:url" content="https://www.giantstar.kr/{lang}/">')
     s = s.replace('src="assets/', 'src="../assets/').replace('href="assets/', 'href="../assets/')
+    s = s.replace('assets/og-ko.jpg', f'assets/og-{lang}.jpg')
+    s = s.replace('href="privacy.html"', 'href="../privacy.html"')
 
     # ---- 블로그 배너·블로그 링크·카카오톡 제거 (해외 방문자용) ----
     s = re.sub(r'<!-- =+ 블로그 배너 =+ -->\n<div class="blog">.*?\n</div>\n\n', '', s, 1, re.S)
