@@ -376,7 +376,7 @@ def build(lang):
 
     # ---- 제목 줄바꿈이 있는 문구 ----
     h1 = {'en':'Import &amp; export logistics,<br>handled end to end<br>by <em>GIANT STAR</em>',
-          'zh':'复杂的进出口物流，<br>交给<em>GIANT STAR</em><br>全程负责'}[lang]
+          'zh':'进出口物流的复杂流程，<br>由<em>GIANT STAR</em><br>提供全程托管服务'}[lang]
     rep('<h1>수출입 물류의 복잡한 과정을<br><em>거성해운항공</em>이 끝까지<br>책임집니다</h1>', f'<h1>{h1}</h1>')
     sub = {'en':'From imports out of China to exports to Vietnam and worldwide. We manage ocean and air freight, import/export customs, China branch operations and inland delivery through one point of contact, making international shipping simple for shippers and logistics managers.',
            'zh':'从中国进口到越南及全球出口。海运·空运国际运输、进出口清关、中国分公司衔接运输及内陆配送，一个窗口统一管理，让货主和物流负责人的国际运输更简单。'}[lang]
