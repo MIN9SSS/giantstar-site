@@ -229,6 +229,24 @@
   .foot-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
   .foot-bottom .mono{letter-spacing:.12em}
 
+
+  /* 개인정보 동의 */
+  .consent{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:4px 0 16px;background:var(--tint)}
+  .chk{display:flex;align-items:center;gap:8px;margin:0;font-size:13.5px;cursor:pointer}
+  .chk input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--navy)}
+  .policy{border:0}
+  .policy summary{padding:6px 0 0;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:underline}
+  .policy summary::after{display:none}
+  .policy table{width:100%;border-collapse:collapse;margin:10px 0 8px;font-size:12.5px;background:#fff}
+  .policy th,.policy td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .policy th{width:84px;background:#fafbfc;font-weight:600;white-space:nowrap}
+  .policy p{margin:0;font-size:12.5px}
+
+  /* 카카오톡 떠 있는 버튼 */
+  .kakao-float{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;align-items:center;gap:8px;background:var(--kakao);color:#000;font-weight:700;font-size:14px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s}
+  .kakao-float:hover{transform:translateY(-2px)}
+  .kakao-float img{height:26px;width:auto}
+
   /* 모바일 하단 고정 버튼 */
   .mobile-cta{display:none}
 
@@ -248,6 +266,7 @@
     .foot-grid{grid-template-columns:1fr}
     section{padding:64px 0}
     body{padding-bottom:64px}
+    .kakao-float{display:none}
     .mobile-cta{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line)}
     .mobile-cta a{padding:14px 0;text-align:center;font-weight:700;font-size:14px}
     .mobile-cta a.k{background:var(--kakao)}
@@ -588,7 +607,17 @@
       </div>
       <label>문의 내용 <span class="req">*</span><textarea name="message" required></textarea></label>
       <p class="hint">품목·중량·부피(CBM)·희망 선적일·인코텀즈를 함께 알려주시면 더 정확한 견적이 가능합니다.</p>
-      <p class="privacy">입력하신 정보는 견적 회신 목적에만 사용되며, 상담 종료 후 안전하게 관리됩니다.</p>
+      <div class="consent">
+        <label class="chk"><input type="checkbox" name="agree" required> <span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+        <details class="policy"><summary>내용 보기</summary>
+          <table>
+            <tr><th>수집 항목</th><td>회사명, 담당자명, 이메일, 연락처, 문의 내용(화물 정보 포함)</td></tr>
+            <tr><th>수집 목적</th><td>운임 견적 회신, 물류 상담 및 문의 응대</td></tr>
+            <tr><th>보유 기간</th><td>상담 종료 후 1년간 보관 후 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간)</td></tr>
+          </table>
+          <p>개인정보 수집·이용에 동의하지 않으실 수 있으며, 동의하지 않으시면 홈페이지 견적 문의 접수가 어렵습니다. 이 경우 전화(1544-5421) 또는 이메일(mail@giantstar.kr)로 문의해 주세요.</p>
+        </details>
+      </div>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center;padding:14px">견적 문의 보내기</button>
       <p class="form-msg" id="formMsg" role="status"></p>
@@ -636,6 +665,9 @@
   </div>
 </footer>
 
+<!-- 카카오톡 떠 있는 버튼 (PC) -->
+<a class="kakao-float" href="https://pf.kakao.com/_MVJxfn/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 문의하기"><img src="assets/kakao-ch.png" alt="" aria-hidden="true">카카오톡 상담</a>
+
 <!-- 모바일 하단 고정 버튼 -->
 <nav class="mobile-cta" aria-label="빠른 문의">
   <a href="tel:15445421">전화 상담</a>
@@ -657,18 +689,19 @@
 
   const form = document.getElementById('quote');
   const msg = document.getElementById('formMsg');
-  const labels = {company:'회사명',name:'담당자명',email:'이메일',phone:'연락처',mode:'운송 유형',cargo:'화물 종류',origin:'출발지',destination:'도착지',message:'문의 내용'};
+  const labels = {company:'회사명',name:'담당자명',email:'이메일',phone:'연락처',mode:'운송 유형',cargo:'화물 종류',origin:'출발지',destination:'도착지',message:'문의 내용',agree:'개인정보 수집·이용 동의'};
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.className = 'form-msg';
-    const missing = [...form.querySelectorAll('[required]')].filter(el => !el.value.trim());
+    const missing = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
     if (missing.length) {
       msg.textContent = '필수 항목을 입력해 주세요: ' + missing.map(el => labels[el.name]).join(', ');
       msg.className = 'form-msg err'; missing[0].focus(); return;
     }
     if (form.botcheck.checked) return; // 스팸 자동 프로그램 차단
     const data = Object.fromEntries(new FormData(form));
+    data.agree = '동의함';
     const subject = `[홈페이지 견적문의] ${data.company} / ${data.mode} / ${data.origin} → ${data.destination}`;
     const body = Object.keys(labels).map(k => `${labels[k]}: ${data[k] || ''}`).join('\n');
 
