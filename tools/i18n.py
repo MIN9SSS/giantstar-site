@@ -480,5 +480,18 @@ if __name__ == '__main__':
             bh, sc = b.split('<script>',1)
             bh = re.sub(r'GIANT STAR(?! SEA)', 'GIANT STAR SEA &amp; AIR', bh)
             out = h + '<body>' + bh + '<script>' + sc
+        if lang=='zh':
+            # 중국어 페이지: 회사 중문명 巨星海运航空
+            h, b = out.split('<body>',1)
+            bh, sc = b.split('<script>',1)
+            bh = bh.replace('<dd>GIANT STAR SEA &amp; AIR CO., LTD.</dd>','<dd>巨星海运航空 · GIANT STAR SEA &amp; AIR CO., LTD.</dd>')
+            bh = bh.replace('<h4>GIANT STAR SEA &amp; AIR CO., LTD.</h4>','<h4>巨星海运航空 · GIANT STAR SEA &amp; AIR CO., LTD.</h4>')
+            bh = re.sub(r'GIANT STAR(?! SEA)', '巨星海运航空', bh)
+            bh = re.sub(r'巨星海运航空 (?=[\u4e00-\u9fff])', '巨星海运航空', bh)
+            h = h.replace('<title>GIANT STAR SEA & AIR | ','<title>巨星海运航空 GIANT STAR SEA & AIR | ')
+            h = h.replace('content="GIANT STAR SEA & AIR CO., LTD. 是','content="巨星海运航空（GIANT STAR SEA & AIR CO., LTD.）是')
+            h = h.replace('<meta property="og:title" content="GIANT STAR SEA & AIR | ','<meta property="og:title" content="巨星海运航空 | ')
+            h = h.replace('<meta property="og:site_name" content="GIANT STAR SEA &amp; AIR">','<meta property="og:site_name" content="巨星海运航空">')
+            out = h + '<body>' + bh + '<script>' + sc
         open(os.path.join(SRC, lang, 'index.html'),'w',encoding='utf-8').write(out)
         print(lang, 'LEFT:', left, 'JS:', jsl)
