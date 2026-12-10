@@ -186,6 +186,21 @@
   .timeline span{font-size:15px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+
+  /* AEO 증서 · 회사소개서 */
+  .about-extra{display:flex;gap:20px;align-items:center;margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .about-extra .cert{flex:none;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(15,45,79,.12);transition:transform .15s}
+  .about-extra .cert:hover{transform:translateY(-2px)}
+  .about-extra .cert img{width:120px;height:auto}
+  .about-extra b{font-size:16px}
+  .about-extra p{margin:4px 0 12px;color:var(--muted);font-size:13.5px}
+  .extra-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-ghost-dark{background:#fff;color:var(--navy);border-color:var(--line)}
+  .certbox{border:0;padding:0;background:transparent;max-width:min(92vw,620px);max-height:94vh}
+  .certbox::backdrop{background:rgba(8,16,26,.78)}
+  .certbox img{width:100%;height:auto;max-height:86vh;object-fit:contain;border-radius:6px;display:block}
+  .certbox button{display:block;margin:10px auto 0;background:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+
   /* 네트워크 */
   .network{background:var(--navy-deep);color:#fff}
   .network .lead{color:rgba(255,255,255,.7)}
@@ -299,6 +314,8 @@
   }
   @media (max-width:560px){
     .why-list,.net-grid,.row2{grid-template-columns:1fr}
+    .about-extra{align-items:flex-start}
+    .about-extra .cert img{width:96px}
     .nav-right .btn-navy{display:none}
     .blog a.card{flex-wrap:wrap}
     .blog .go{margin-left:64px}
@@ -540,6 +557,21 @@
         <div><dt>인원</dt><dd>본사 12명 · 중국 지사 9명</dd></div>
         <div><dt>인증</dt><dd>관세청 AEO 화물운송주선업 A등급 (2023.08.01 ~ 2028.07.31)</dd></div>
       </dl>
+      <!--KO-ONLY-->
+      <div class="about-extra">
+        <button type="button" class="cert" onclick="document.getElementById('certbox').showModal()" aria-label="AEO 증서 크게 보기">
+          <img src="assets/aeo-cert-thumb.jpg" alt="관세청 수출입안전관리우수업체(AEO) 증서" loading="lazy" width="120" height="180">
+        </button>
+        <div>
+          <b>관세청 AEO 공인 증서</b>
+          <p>화물운송주선업자 A등급<br>유효기간 2023.08.01 ~ 2028.07.31</p>
+          <div class="extra-btns">
+            <button type="button" class="btn btn-ghost-dark" onclick="document.getElementById('certbox').showModal()">증서 크게 보기</button>
+            <a class="btn btn-navy" href="assets/giantstar-company-profile.pdf" target="_blank" rel="noopener" download="거성해운항공_회사소개서.pdf">회사소개서 다운로드 (PDF)</a>
+          </div>
+        </div>
+      </div>
+      <!--/KO-ONLY-->
     </div>
     <ol class="timeline">
       <li><b>2006.10</b><span>거성해운항공(주) 설립</span></li>
@@ -654,6 +686,13 @@
 
 </main>
 
+<!--KO-ONLY-->
+<dialog id="certbox" class="certbox" onclick="if(event.target===this)this.close()">
+  <img src="assets/aeo-cert.jpg" alt="관세청 수출입안전관리우수업체(AEO) 증서 - 거성해운항공(주), 화물운송주선업자 A등급">
+  <button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">닫기 ✕</button>
+</dialog>
+<!--/KO-ONLY-->
+
 <!-- ===================== 푸터 ===================== -->
 <footer>
   <div class="shell foot-grid">
@@ -679,6 +718,7 @@
         <li><a href="#process">진행 절차</a></li>
         <li><a href="#strengths">강점</a></li>
         <li><a href="#about">회사소개</a></li>
+        <!--KO-ONLY--><li><a href="assets/giantstar-company-profile.pdf" target="_blank" rel="noopener">회사소개서 (PDF)</a></li><!--/KO-ONLY-->
         <li><a href="#network">네트워크</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">네이버 블로그</a></li>

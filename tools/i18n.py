@@ -308,6 +308,7 @@ ADDR = {
 
 def build(lang):
     s = ko.replace(LANG_CSS,'')
+    s = re.sub(r'\s*<!--KO-ONLY-->.*?<!--/KO-ONLY-->', '', s, flags=re.S)
     s = re.sub(r'\s*<div class="lang( m)?">.*?</div>', '', s)
     s = s.replace('  /* 모바일 하단 고정 버튼 */', LANG_CSS + '\n  /* 모바일 하단 고정 버튼 */', 1)
     L = {'en':1,'zh':2}[lang]

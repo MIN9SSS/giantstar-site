@@ -185,6 +185,21 @@
   .timeline span{font-size:15px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+
+  /* AEO 증서 · 회사소개서 */
+  .about-extra{display:flex;gap:20px;align-items:center;margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .about-extra .cert{flex:none;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 14px rgba(15,45,79,.12);transition:transform .15s}
+  .about-extra .cert:hover{transform:translateY(-2px)}
+  .about-extra .cert img{width:120px;height:auto}
+  .about-extra b{font-size:16px}
+  .about-extra p{margin:4px 0 12px;color:var(--muted);font-size:13.5px}
+  .extra-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-ghost-dark{background:#fff;color:var(--navy);border-color:var(--line)}
+  .certbox{border:0;padding:0;background:transparent;max-width:min(92vw,620px);max-height:94vh}
+  .certbox::backdrop{background:rgba(8,16,26,.78)}
+  .certbox img{width:100%;height:auto;max-height:86vh;object-fit:contain;border-radius:6px;display:block}
+  .certbox button{display:block;margin:10px auto 0;background:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+
   /* 네트워크 */
   .network{background:var(--navy-deep);color:#fff}
   .network .lead{color:rgba(255,255,255,.7)}
@@ -300,6 +315,8 @@
   }
   @media (max-width:560px){
     .why-list,.net-grid,.row2{grid-template-columns:1fr}
+    .about-extra{align-items:flex-start}
+    .about-extra .cert img{width:96px}
     .nav-right .btn-navy{display:none}
     .blog a.card{flex-wrap:wrap}
     .blog .go{margin-left:64px}
