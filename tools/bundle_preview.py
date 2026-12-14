@@ -24,11 +24,11 @@ ifr=''.join(f'<iframe data-p="{p}" srcdoc="{H.escape(s,quote=True)}"></iframe>' 
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>거성해운항공 홈페이지 시안</title>
 <style>body{{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}}
-.bar{{position:sticky;top:0;z-index:5;background:#C15710;color:#fff;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}}
-.bar b{{margin-right:6px}} .bar button{{border:0;border-radius:999px;padding:5px 11px;font:inherit;font-weight:600;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}}
-.bar button.on{{background:#fff;color:#C15710}}
+.bar{{position:sticky;top:0;z-index:5;background:#fff;color:#55606E;border-bottom:1px solid #DDE3EA;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}}
+.bar b{{margin-right:6px;font-weight:600;color:#8a94a3}} .bar button{{border:1px solid #DDE3EA;border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;background:#fff;color:#3a4552;cursor:pointer}}
+.bar button.on{{background:#0F2D4F;border-color:#0F2D4F;color:#fff}}
 iframe{{display:none;width:100%;height:calc(100vh - 46px);border:0}} iframe.on{{display:block}}</style></head><body>
-<div class="bar"><b>시안 페이지:</b>{tabs}</div>{ifr}
+<div class="bar"><b>시안 페이지</b>{tabs}</div>{ifr}
 <script>
 function go(p,hash){{document.querySelectorAll('iframe,.bar button').forEach(function(x){{x.classList.toggle('on',x.dataset.p===p)}});
 var f=document.querySelector('iframe[data-p="'+p+'"]');try{{var d=f.contentWindow;if(hash){{var el=d.document.querySelector(hash);if(el)el.scrollIntoView();}}else d.scrollTo(0,0);}}catch(e){{}}}}
