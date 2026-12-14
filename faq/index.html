@@ -281,6 +281,8 @@
 
   /* ===== 여러 페이지용 ===== */
   .menu a.on{color:var(--signal);font-weight:700}
+  @media (max-width:1440px){.nav-right .tel{display:none}}
+  @media (max-width:1180px){.nav-right .btn-guide{display:none}}
   .page-hero{background:var(--navy-deep);color:#fff;padding:60px 0 52px;position:relative;overflow:hidden}
   .page-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px}
   .page-hero .shell{position:relative}
@@ -378,7 +380,6 @@
       <a href="/about/">회사소개</a>
       <a href="/network/">네트워크</a>
       <a href="/faq/" class="on" aria-current="page">FAQ</a>
-      <a href="/guide/">고객 안내</a>
       <a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">블로그 ↗</a>
     </nav>
     <div class="nav-right">
@@ -388,6 +389,7 @@
         견적·상담 1544-5421
       </a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_MVJxfn/chat" target="_blank" rel="noopener"><img class="kch" src="/assets/kakao-ch.png" alt="" aria-hidden="true">카카오톡 문의</a>
+      <a class="btn btn-navy btn-guide" href="/guide/">고객 안내</a>
       <a class="btn btn-navy" href="/contact/">견적 문의</a>
       <button class="burger" aria-label="메뉴 열기" onclick="document.getElementById('mm').classList.toggle('open')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>

@@ -16,6 +16,8 @@ head = src[:src.index('</head>')]
 css_extra = '''
   /* ===== 여러 페이지용 ===== */
   .menu a.on{color:var(--signal);font-weight:700}
+  @media (max-width:1440px){.nav-right .tel{display:none}}
+  @media (max-width:1180px){.nav-right .btn-guide{display:none}}
   .page-hero{background:var(--navy-deep);color:#fff;padding:60px 0 52px;position:relative;overflow:hidden}
   .page-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px}
   .page-hero .shell{position:relative}
@@ -86,14 +88,16 @@ for m in re.finditer(r'      <details><summary>(.*?)</summary>.*?</details>\n', 
     faqs[m.group(1)] = m.group(0)
 
 # ---------- 헤더 (메뉴를 페이지 링크로) ----------
-MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/network/', '네트워크'), ('/faq/', 'FAQ'), ('/guide/', '고객 안내')]
+MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/network/', '네트워크'), ('/faq/', 'FAQ')]
+MOBILE_MENU = MENU + [('/guide/', '고객 안내')]
 def header_for(active):
     h = between('<!-- ===================== 헤더', '<main id="top">')
     links = '\n'.join(f'      <a href="{u}"' + (' class="on" aria-current="page"' if u == active else '') + f'>{t}</a>' for u, t in MENU)
     h = re.sub(r'(<nav class="menu" aria-label="주요 메뉴">\n).*?(\n      <a href="https://blog\.naver\.com)', lambda m: m.group(1) + links + m.group(2), h, flags=re.S)
-    mlinks = '\n'.join(f'    <a href="{u}">{t}</a>' for u, t in MENU)
+    mlinks = '\n'.join(f'    <a href="{u}">{t}</a>' for u, t in MOBILE_MENU)
     h = re.sub(r'(<div class="mobile-menu" id="mm"[^>]*>\n).*?(\n    <a href="https://blog\.naver\.com)', lambda m: m.group(1) + mlinks + m.group(2), h, flags=re.S)
     h = h.replace('<a href="#top" class="brand"', '<a href="/" class="brand"')
+    h = h.replace('      <a class="btn btn-navy" href="#contact">견적 문의</a>', '      <a class="btn btn-navy btn-guide" href="/guide/">고객 안내</a>\n      <a class="btn btn-navy" href="#contact">견적 문의</a>', 1)
     return h
 
 LINKMAP = {'#services': '/services/', '#process': '/services/#process', '#strengths': '/#strengths', '#about': '/about/',
