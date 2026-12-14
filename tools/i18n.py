@@ -3,7 +3,7 @@
 import re, sys, os
 
 SRC = sys.argv[1]  # repo root
-ko = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
+ko = open(os.path.join(SRC, 'tools', 'ko-source.html'), encoding='utf-8').read()  # 한국어 한 페이지 원본 (영어·중국어 생성용)
 
 # ---------------------------------------------------------------
 # 1) 번역표: (한국어, English, 中文)
