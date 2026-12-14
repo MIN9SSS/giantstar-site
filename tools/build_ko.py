@@ -86,7 +86,7 @@ for m in re.finditer(r'      <details><summary>(.*?)</summary>.*?</details>\n', 
     faqs[m.group(1)] = m.group(0)
 
 # ---------- 헤더 (메뉴를 페이지 링크로) ----------
-MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/about/#network', '네트워크'), ('/faq/', 'FAQ'), ('/guide/', '고객 안내')]
+MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/network/', '네트워크'), ('/faq/', 'FAQ'), ('/guide/', '고객 안내')]
 def header_for(active):
     h = between('<!-- ===================== 헤더', '<main id="top">')
     links = '\n'.join(f'      <a href="{u}"' + (' class="on" aria-current="page"' if u == active else '') + f'>{t}</a>' for u, t in MENU)
@@ -97,7 +97,7 @@ def header_for(active):
     return h
 
 LINKMAP = {'#services': '/services/', '#process': '/services/#process', '#strengths': '/#strengths', '#about': '/about/',
-           '#network': '/about/#network', '#faq': '/faq/', '#contact': '/contact/'}
+           '#network': '/network/', '#faq': '/faq/', '#contact': '/contact/'}
 KO_TEXT = {
     '20FT·40FT·40HQ 단독 컨테이너 선적을 화물 특성, 납기, 예산에 맞춰 수배합니다.': '20FT·40FT·40HQ 단독 컨테이너 선적을 화물 특성, 납기, 예산에 맞춰 진행합니다.',
     '한국에서 해외로 나가는 화물을 FCL·LCL·항공으로 수배합니다.': '한국에서 전세계로 나가는 화물을 해상 FCL·LCL과 항공으로 운송합니다.',
@@ -119,6 +119,7 @@ def footer_new():
         <li><a href="/services/china-import/">중국 수입</a></li>
         <li><a href="/services/export/">수출 포워딩</a></li>
         <li><a href="/about/">회사소개</a></li>
+        <li><a href="/network/">네트워크</a></li>
         <li><a href="/faq/">FAQ</a></li>
         <li><a href="/guide/">통관서류 출력 안내</a></li>
         <li><a href="/assets/giantstar-company-profile.pdf" target="_blank" rel="noopener">회사소개서 (PDF)</a></li>
@@ -315,7 +316,22 @@ pages.append(write('/about/', '회사소개 | 거성해운항공(주) 연혁·AE
   '2006년 설립된 거성해운항공(주)의 회사 개요, 연혁, 관세청 AEO A등급 증서, 회사소개서, 인천 본사와 중국 광저우·이우·위해 직영지사 네트워크를 소개합니다.',
   '/about/',
   page_hero([('/', '홈'), ('', '회사소개')], '회사소개', '2006년부터 인천 송도 본사와 중국 직영지사를 기반으로 수입·수출 화물의 국제운송과 통관을 관리해 왔습니다.')
-  + about + network + certbox + CTA))
+  + about + certbox
+  + '<section style="padding-top:0"><div class="shell"><a class="guide-link" href="/network/" style="max-width:520px"><b>인천 본사와 중국 광저우·이우·위해 직영지사</b><span>네트워크 자세히 보기 →</span></a></div></section>\n'
+  + CTA))
+
+# 네트워크
+NET_LANES = ''.join(f'<div class="lane"><b>{a}</b><span>{b}</span></div>' for a, b in [
+  ('광저우 → 인천', 'FCL / LCL · 광동성 지역 화물 관리'), ('이우 → 인천', '소량·유통화물 · 이커머스 화물'),
+  ('위해 → 인천', '한중 해상운송 연계'), ('중국 주요 도시 → 한국', '픽업·수출통관'),
+  ('한국 → 베트남', '수출 FCL / LCL'), ('한국 → 전세계', '해상·항공 수출')])
+pages.append(write('/network/', '네트워크 | 거성해운항공(주) 인천 본사·중국 광저우·이우·위해 직영지사',
+  '인천 송도 본사와 중국 광저우·이우·위해 직영지사, 한국발 전세계 수출 데스크로 이어지는 거성해운항공의 물류 네트워크와 주요 상담 구간을 소개합니다.',
+  '/network/',
+  page_hero([('/', '홈'), ('', '네트워크')], '네트워크', '인천 본사와 중국 3개 직영지사가 현지 픽업부터 한국 반입, 그리고 한국발 수출까지 연결합니다.')
+  + re.sub(r'<div>\s*<p class="eyebrow">Network</p>.*?</div>\s*(<a class="btn btn-signal")', r'<div></div>\n      \1', network, count=1, flags=re.S).replace('<section id="network" class="network">','<section id="network" class="network" style="padding-top:8px">')
+  + f'<section class="process" style="padding:64px 0"><div class="shell"><p class="eyebrow">Lanes</p><h2 class="title">주요 상담 구간</h2><div class="lanes">{NET_LANES}</div><p style="margin-top:14px;font-size:13px;color:var(--muted)">* 실제 소요일과 운임은 선사·항공사 스케줄, 통관 상황, 화물 조건에 따라 달라집니다.</p></div></section>\n'
+  + CTA))
 
 # FAQ
 pages.append(write('/faq/', '자주 묻는 질문 | 거성해운항공(주)',

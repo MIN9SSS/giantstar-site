@@ -1,6 +1,6 @@
 import base64, re, sys, html as H
 out_name=sys.argv[1]
-pages=[('/','홈'),('/services/','서비스'),('/services/china-import/','중국 수입'),('/services/export/','수출 포워딩'),('/services/air/','항공 운송'),('/services/customs/','통관·FTA'),('/about/','회사소개'),('/faq/','FAQ'),('/contact/','견적 문의')]
+pages=[('/','홈'),('/services/','서비스'),('/services/china-import/','중국 수입'),('/services/export/','수출 포워딩'),('/services/air/','항공 운송'),('/services/customs/','통관·FTA'),('/about/','회사소개'),('/network/','네트워크'),('/faq/','FAQ'),('/contact/','견적 문의')]
 cache={}
 def datauri(path):
     if path not in cache:
@@ -9,7 +9,7 @@ def datauri(path):
     return cache[path]
 hook='''<script>
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
-var m=h.match(/^(\\/(?:services\\/[a-z-]+\\/|services\\/|about\\/|faq\\/|contact\\/)?)(#.*)?$/);
+var m=h.match(/^(\\/(?:services\\/[a-z-]+\\/|services\\/|about\\/|network\\/|faq\\/|contact\\/)?)(#.*)?$/);
 if(m&&h.charAt(0)==='/'){e.preventDefault();parent.postMessage({go:m[1],hash:m[2]||''},'*');}
 else if(h.charAt(0)==='/'){e.preventDefault();alert('시안에서는 이 링크가 열리지 않습니다. 개시 후 실제 홈페이지에서 열립니다.');}},true);
 </script>'''
