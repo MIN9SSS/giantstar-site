@@ -98,7 +98,13 @@ def header_for(active):
 
 LINKMAP = {'#services': '/services/', '#process': '/services/#process', '#strengths': '/#strengths', '#about': '/about/',
            '#network': '/about/#network', '#faq': '/faq/', '#contact': '/contact/'}
+KO_TEXT = {
+    '20FT·40FT·40HQ 단독 컨테이너 선적을 화물 특성, 납기, 예산에 맞춰 수배합니다.': '20FT·40FT·40HQ 단독 컨테이너 선적을 화물 특성, 납기, 예산에 맞춰 진행합니다.',
+    '한국에서 해외로 나가는 화물을 FCL·LCL·항공으로 수배합니다.': '한국에서 전세계로 나가는 화물을 해상 FCL·LCL과 항공으로 운송합니다.',
+}
 def fix_links(s):
+    for k, v in KO_TEXT.items():
+        s = s.replace(k, v)
     for k, v in LINKMAP.items():
         s = s.replace(f'href="{k}"', f'href="{v}"')
     s = s.replace('src="assets/', 'src="/assets/').replace('href="assets/', 'href="/assets/')
@@ -174,7 +180,7 @@ ICON = {
 }
 CATS = [
  ('/services/china-import/', 'import', '중국 수입', '광저우·이우·위해 직영지사와 연결해 중국 공장 픽업부터 한국 입고까지 FCL·LCL로 진행합니다.'),
- ('/services/export/', 'export', '수출 포워딩', '베트남을 비롯한 전세계로 FCL·LCL·항공 수출을 수배하고 수출 통관과 선적 서류까지 처리합니다.'),
+ ('/services/export/', 'export', '수출 포워딩', '한국발 전세계 해상 FCL·LCL·항공 수출을 진행하고, 수출 통관과 선적 서류까지 처리합니다.'),
  ('/services/air/', 'air', '항공 운송', '샘플·고가 부품·시즌 상품처럼 납기가 급한 화물을 항공으로 빠르게 운송합니다.'),
  ('/services/customs/', 'customs', '통관 · 수출대행 · FTA', '수출입 통관, 중국 수출대행, 한-중 FTA 원산지증명, 관세·원산지 리스크를 함께 점검합니다.'),
 ]
@@ -270,10 +276,10 @@ detail('/services/china-import/', 'import', '중국 수입',
 
 detail('/services/export/', 'export', '수출 포워딩',
   '수출 포워딩 | 베트남·전세계 FCL·LCL·항공 수출 | 거성해운항공(주)',
-  '한국에서 베트남을 비롯한 전세계로 나가는 화물을 FCL·LCL·항공으로 수배하고, 수출 통관·내륙 픽업·선적 서류까지 인천 본사에서 진행합니다.',
+  '한국에서 베트남을 비롯한 전세계로 나가는 화물을 해상 FCL·LCL과 항공으로 운송하고, 수출 통관·내륙 픽업·선적 서류까지 인천 본사에서 진행합니다.',
   '한국발 전세계 수출, 선적부터 서류까지',
   '베트남 정기 수출부터 전세계 FCL·LCL·항공 수출까지 인천 본사 수출 데스크에서 진행합니다.',
-  ['한국에서 해외로 나가는 화물을 <b>FCL·LCL·항공</b>으로 수배합니다. 수출 통관, 공장 픽업, CFS 반입, 선적 서류까지 한 번에 진행해 수출 담당자의 업무를 줄여 드립니다.',
+  ['한국에서 전세계로 나가는 화물을 <b>해상 FCL·LCL과 항공</b>으로 운송합니다. 수출 통관, 공장 픽업, CFS 반입, 선적 서류까지 한 번에 진행해 수출 담당자의 업무를 줄여 드립니다.',
    '특히 한국-베트남 구간은 원자재·부자재·완제품 수출을 정기적으로 진행하고 있어, 화물 조건에 맞는 선적 스케줄과 운임을 빠르게 안내드립니다.'],
   ['베트남 공장·법인으로 보내는 원자재·부자재', '해외 바이어에게 보내는 완제품 FCL·LCL', '급한 샘플·부품 항공 수출', '수출 통관과 선적 서류를 함께 맡기고 싶은 경우'],
   lane('한국 → 베트남', '수출 FCL / LCL') + lane('한국 → 전세계', 'FCL·LCL 수출 포워딩') + lane('인천공항 → 해외', '항공 수출'),
