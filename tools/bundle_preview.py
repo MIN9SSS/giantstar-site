@@ -4,7 +4,7 @@ pages=[('/','홈'),('/services/','서비스'),('/services/china-import/','중국
 cache={}
 def datauri(path):
     if path not in cache:
-        ext=path.rsplit('.',1)[-1]; mime={'png':'image/png','jpg':'image/jpeg'}[ext]
+        ext=path.rsplit('.',1)[-1]; mime={'png':'image/png','jpg':'image/jpeg','webp':'image/webp'}[ext]
         cache[path]=f'data:{mime};base64,'+base64.b64encode(open(path.lstrip('/'),'rb').read()).decode()
     return cache[path]
 hook='''<script>
@@ -18,6 +18,8 @@ for path,label in pages:
     f=('index.html' if path=='/' else path.strip('/')+'/index.html')
     s=open(f,encoding='utf-8').read()
     s=re.sub(r'(src|href)="(/assets/[^"]+\.(?:png|jpg))"', lambda m: f'{m.group(1)}="{datauri(m.group(2))}"', s)
+    s=re.sub(r'url\((/assets/[^)]+\.(?:png|jpg|webp))\)', lambda m: f'url({datauri(m.group(1))})', s)
+    s=s.replace('<link rel="preload" as="image" href="/assets/hero-cy1.webp">','')
     frames.append((path,label,s.replace('</body>',hook+'</body>')))
 tabs=''.join(f'<button data-p="{p}">{l}</button>' for p,l,_ in frames)
 ifr=''.join(f'<iframe data-p="{p}" srcdoc="{H.escape(s,quote=True)}"></iframe>' for p,_,s in frames)
