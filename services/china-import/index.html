@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>중국 수입 포워딩 | 광저우·이우·위해 FCL·LCL | 거성해운항공(주)</title>
 <meta name="description" content="광저우·이우·위해 직영지사와 연결해 중국 공장 픽업, 수출통관, FCL·LCL 해상운송, 한국 통관과 내륙 배송까지 진행합니다. 공장 수출권이 없어도 진출구 명의 수출대행 가능.">
 <meta name="keywords" content="포워딩, 국제물류, 중국 수입, FCL, LCL, 항공운송, 통관대행, 한중 복합운송, 인천 포워더, 거성해운항공">
@@ -363,6 +363,40 @@
     .nav-right .btn-navy{display:none}
     .blog a.card{flex-wrap:wrap}
     .blog .go{margin-left:64px}
+  }
+
+  /* ===== 디자인 점검 보완 (2026-12-21) ===== */
+  html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  a,button,summary,[role="button"]{touch-action:manipulation}
+  h1,h2,h3{text-wrap:balance}
+  p,li{text-wrap:pretty}
+  ::selection{background:#F4D9C6;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+  .eyebrow{display:none}
+  .hero .eyebrow{display:block}
+  .btn:active,.mobile-cta a:active{transform:scale(.97)}
+  .btn{transition:filter .15s,background .15s,transform .12s ease-out}
+  input,select,textarea{font-size:16px}
+  @media (hover:none){
+    .about-extra .cert:hover,.kakao-float:hover{transform:none}
+  }
+  @media (max-width:900px){
+    .lang a{padding:10px 12px}
+    footer li{margin:0}
+    footer li a{display:inline-block;padding:9px 0}
+    .foot-bottom a{display:inline-block;padding:8px 0}
+    .mobile-cta{padding-bottom:env(safe-area-inset-bottom)}
+    .mobile-cta a{padding:16px 0}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:900px){
+    .info-row a{display:inline-block;padding:10px 0}
+    .chk input{width:20px;height:20px}
+    .crumb a{display:inline-block;padding:10px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
   }
 </style>
 </head>

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>항공 운송 | 긴급 화물·샘플·항공 특송 | 거성해운항공(주)</title>
 <meta name="description" content="샘플, 고가 부품, 시즌 상품처럼 납기가 중요한 화물을 항공으로 빠르게 운송합니다. 해상 운송과 비용·리드타임을 비교해 안내합니다.">
 <meta name="keywords" content="포워딩, 국제물류, 중국 수입, FCL, LCL, 항공운송, 통관대행, 한중 복합운송, 인천 포워더, 거성해운항공">
@@ -363,6 +363,40 @@
     .nav-right .btn-navy{display:none}
     .blog a.card{flex-wrap:wrap}
     .blog .go{margin-left:64px}
+  }
+
+  /* ===== 디자인 점검 보완 (2026-12-21) ===== */
+  html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  a,button,summary,[role="button"]{touch-action:manipulation}
+  h1,h2,h3{text-wrap:balance}
+  p,li{text-wrap:pretty}
+  ::selection{background:#F4D9C6;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+  .eyebrow{display:none}
+  .hero .eyebrow{display:block}
+  .btn:active,.mobile-cta a:active{transform:scale(.97)}
+  .btn{transition:filter .15s,background .15s,transform .12s ease-out}
+  input,select,textarea{font-size:16px}
+  @media (hover:none){
+    .about-extra .cert:hover,.kakao-float:hover{transform:none}
+  }
+  @media (max-width:900px){
+    .lang a{padding:10px 12px}
+    footer li{margin:0}
+    footer li a{display:inline-block;padding:9px 0}
+    .foot-bottom a{display:inline-block;padding:8px 0}
+    .mobile-cta{padding-bottom:env(safe-area-inset-bottom)}
+    .mobile-cta a{padding:16px 0}
+    body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:900px){
+    .info-row a{display:inline-block;padding:10px 0}
+    .chk input{width:20px;height:20px}
+    .crumb a{display:inline-block;padding:10px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
   }
 </style>
 </head>
