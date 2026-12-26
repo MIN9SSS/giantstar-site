@@ -10,6 +10,8 @@ CBM_BODY = r'''<style>
   .cbm .field label{font-size:13.5px;color:var(--muted);font-weight:600;margin:0}
   .cbm .check{margin-bottom:0}
   .cbm .field input{width:100%;font:inherit;font-size:18px;font-weight:600;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--ink);min-width:0}
+  .cbm .field input::-webkit-outer-spin-button,.cbm .field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .cbm .field input[type=number]{-moz-appearance:textfield;appearance:textfield}
   .cbm .field input:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:transparent;background:#fff}
   .cbm .unitrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap}
   .cbm .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -65,13 +67,13 @@ CBM_BODY = r'''<style>
       </div>
     </div>
     <div class="grid3">
-      <div class="field"><label for="cL">가로 (L)</label><input id="cL" type="number" inputmode="decimal" min="0" step="any" value="60"></div>
-      <div class="field"><label for="cW">세로 (W)</label><input id="cW" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
-      <div class="field"><label for="cH">높이 (H)</label><input id="cH" type="number" inputmode="decimal" min="0" step="any" value="50"></div>
+      <div class="field"><label for="cL">가로 (L)</label><input id="cL" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+      <div class="field"><label for="cW">세로 (W)</label><input id="cW" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+      <div class="field"><label for="cH">높이 (H)</label><input id="cH" type="number" inputmode="decimal" min="0" step="any" value=""></div>
     </div>
     <div class="grid2">
-      <div class="field"><label for="cQ">수량 (CTN)</label><input id="cQ" type="number" inputmode="numeric" min="0" step="1" value="500"></div>
-      <div class="field"><label for="cKG">박스당 중량 (kg, 선택)</label><input id="cKG" type="number" inputmode="decimal" min="0" step="any" value="15"></div>
+      <div class="field"><label for="cQ">수량 (CTN)</label><input id="cQ" type="number" inputmode="numeric" min="0" step="1" value=""></div>
+      <div class="field"><label for="cKG">박스당 중량 (kg, 선택)</label><input id="cKG" type="number" inputmode="decimal" min="0" step="any" value=""></div>
     </div>
     <label class="check"><input id="noTilt" type="checkbox"> 눕히기 금지 (높이 방향 고정, 상하 표시 화물)</label>
   </div>
