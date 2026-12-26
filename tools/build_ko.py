@@ -86,7 +86,7 @@ for m in re.finditer(r'      <details><summary>(.*?)</summary>.*?</details>\n', 
     faqs[m.group(1)] = m.group(0)
 
 # ---------- 헤더 (메뉴를 페이지 링크로) ----------
-MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/network/', '네트워크'), ('/faq/', 'FAQ'), ('/guide/', '고객 안내')]
+MENU = [('/services/', '서비스'), ('/about/', '회사소개'), ('/network/', '네트워크'), ('/faq/', 'FAQ'), ('/cbm/', 'CBM 계산기'), ('/guide/', '고객 안내')]
 def header_for(active):
     h = between('<!-- ===================== 헤더', '<main id="top">')
     links = '\n'.join(f'      <a href="{u}"' + (' class="on" aria-current="page"' if u == active else '') + f'>{t}</a>' for u, t in MENU)
@@ -121,6 +121,7 @@ def footer_new():
         <li><a href="/about/">회사소개</a></li>
         <li><a href="/network/">네트워크</a></li>
         <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/cbm/">CBM 계산기</a></li>
         <li><a href="/guide/">통관서류 출력 안내</a></li>
         <li><a href="/assets/giantstar-company-profile.pdf" target="_blank" rel="noopener">회사소개서 (PDF)</a></li>
         <li><a href="https://blog.naver.com/giantstar0" target="_blank" rel="noopener">네이버 블로그</a></li>
@@ -340,6 +341,14 @@ pages.append(write('/faq/', '자주 묻는 질문 | 거성해운항공(주)',
   page_hero([('/', '홈'), ('', 'FAQ')], '자주 묻는 질문', '여기에 없는 내용은 문의 폼이나 전화로 알려주세요. 실무 담당자가 직접 답변드립니다.')
   + faq.replace('<h2 class="title">자주 묻는 질문</h2>', '').replace('<p class="eyebrow">FAQ</p>', '').replace('<p class="lead">여기에 없는 내용은 문의 폼이나 전화로 알려주세요. 실무 담당자가 직접 답변드립니다.</p>', '')
   + CTA))
+
+# CBM 계산기
+from cbm_page import CBM_BODY
+pages.append(write('/cbm/', 'CBM 계산기 · 컨테이너 적재 수량 계산 | 거성해운항공(주)',
+  '박스 가로·세로·높이와 수량을 넣으면 총 CBM과 20GP·40GP·40HQ 컨테이너 적재 가능 수량, 필요 대수를 바로 계산합니다.',
+  '/cbm/',
+  page_hero([('/', '홈'), ('', 'CBM 계산기')], 'CBM · 컨테이너 적재 계산기', '박스 규격과 수량을 넣으면 CBM과 20GP / 40GP / 40HQ 적재 가능 수량을 바로 계산합니다.')
+  + CBM_BODY))
 
 # 견적 문의
 pages.append(write('/contact/', '견적 문의 | 거성해운항공(주) 운임 견적·물류 상담',
